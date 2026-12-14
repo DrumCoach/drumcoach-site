@@ -3,7 +3,13 @@
 #   q:      words searched for at each shop (keep it the exact model name)
 #   tag:    small label, such as a budget band (no prices: they change daily)
 #   why:    one honest line
+#   price:  rough price rank within its section, 1 = cheapest (for the sort buttons)
+#   popular: 2 = on bestseller lists, 1 = reviewers' top pick (for "Most popular")
+#   value:  true if reviewers call it the best value or best budget pick
 #   shops:  optional, limit to these shop keys (from _config.yml)
+#   image:  optional, a product photo: a full URL, or a file in this site such as
+#           assets/gear/td17.jpg. Only from a source that allows it: see GEAR.md. Without one, the section's drawn icon is shown.
+#   image_alt: optional, describes the photo (defaults to the name)
 #   links:  optional, a direct product link per shop, used instead of a search
 #             links:
 #               amazon: "https://www.amazon.com/dp/XXXXXXXXXX"
@@ -11,200 +17,465 @@
 # checked against bestseller lists (Amazon sales estimates via ASINsight, July 2026;
 # Reverb best sellers, last 90 days, Dec 2026).
 # Check them again every few months: kits change.
+# Section group: app = works with Drum Coach (shown first); other = not for the app.
+# highlight: true gives a section a highlighted box (used for the cable).
+
+- section: Connect your kit
+  id: connect
+  icon: cable
+  group: app
+  highlight: true
+  intro: "Drum Coach hears your kit over USB. Most kits have a square USB-B port and most Macs only have USB-C, and many kits don't include the cable. Check yours before your first session."
+  items:
+    - name: "USB-C to USB-B cable"
+      q: "USB-C to USB-B 2.0 cable"
+      tag: "You need this"
+      why: "One cable from your kit's square USB-B port to your Mac's USB-C port. No adapter needed."
+      price: 1
+    - name: "USB-A to USB-B cable"
+      q: "USB-A to USB-B 2.0 cable"
+      tag: "If your Mac has USB-A"
+      why: "For Macs that have a rectangular USB-A port. It's the classic printer cable."
+      price: 2
 
 - section: E-drum kits
   id: kits
+  icon: kit
+  group: app
   intro: "Drum Coach needs a kit that sends MIDI over USB. Before you buy, check the module has a USB port for a computer."
   items:
     - name: "Donner DED-80"
       q: "Donner DED-80"
       tag: "Starter · bestseller"
       why: "Amazon's best-selling e-kit. Mesh pads and USB MIDI, with a throne, sticks and headphones in the box. The pads are small, so it's one to start on, not grow into."
+      price: 1
+      popular: 2
     - name: "Alesis Nitro Max"
       q: "Alesis Nitro Max"
       tag: "Starter · bestseller"
       why: "One of the best-selling kits at Amazon and Reverb. All-mesh pads and good sounds for very little money."
+      price: 2
+      popular: 2
+      value: true
     - name: "Roland TD-02KV"
       q: "Roland TD-02KV"
       tag: "Starter"
       why: "Roland's build quality and a sturdy rack at its lowest price, with a mesh snare."
+      price: 4
+      value: true
     - name: "Simmons Titan 50"
       q: "Simmons Titan 50"
       tag: "Starter · around $500"
       why: "A strong-sounding mesh snare for a first kit on a budget."
+      price: 3
     - name: "Alesis Nitro Pro"
       q: "Alesis Nitro Pro"
       tag: "Starter+ · around $700"
       why: "The Nitro Max with a steel rack, two-zone toms and a mesh kick pad that takes a double pedal."
+      price: 5
+      popular: 2
     - name: "Roland TD-07KV2"
       q: "Roland TD-07KV2"
       tag: "Next step · around $1,000"
       why: "Upgraded mesh pads and a rack that arrives built. A kit you won't outgrow fast."
+      price: 7
+      popular: 1
     - name: "Roland TD-17KVX2"
       q: "Roland TD-17KVX2"
       tag: "Next step · the kit we test on"
       why: "Bigger pads and a more expressive module. Drum Coach is built and tested on a TD-17."
+      price: 9
       badge: true
     - name: "Simmons Titan 75"
       q: "Simmons Titan 75"
       tag: "Next step · under $1,000"
       why: "Long, natural studio samples and a good snare for a first serious kit."
+      price: 6
     - name: "Roland VQD106"
       q: "Roland VQD106"
       tag: "Quiet"
       why: "Built to make far less pad and pedal noise. Good for flats and late-night practice."
+      price: 8
     - name: "Alesis Strata Prime"
       q: "Alesis Strata Prime"
       tag: "Serious"
       why: "Reviewers' pick for the best sounds for the money, close to kits costing twice as much."
+      price: 10
+      popular: 1
+      value: true
     - name: "Roland TD-516"
       q: "Roland TD-516"
       tag: "Serious"
       why: "Sound from Roland's flagship modules in a kit that costs much less."
+      price: 11
+      popular: 1
     - name: "Yamaha DTX8K-X"
       q: "Yamaha DTX8K-X"
       tag: "Serious · silicone pads"
       why: "Silicone pads instead of mesh, for players who want a different feel under the stick."
-
-- section: Kick pedals
-  id: pedals
-  intro: "Many e-kits don't include a kick pedal. Check the box contents before you buy."
-  items:
-    - name: "Tama HP30"
-      q: "Tama HP30 pedal"
-      tag: "Budget"
-      why: "Solid build and a responsive spring for the price."
-    - name: "Tama Iron Cobra 900"
-      q: "Tama Iron Cobra 900 single pedal"
-      tag: "All-rounder · bestseller"
-      why: "Reviewers' top pick and a Reverb bestseller: fast, powerful and very adjustable."
-    - name: "Tama Iron Cobra 900 Double"
-      q: "Tama Iron Cobra 900 Power Glide double pedal"
-      tag: "Double pedal"
-      why: "One of Reverb's best-selling double pedals. Needs a kick pad wide enough for two beaters."
-    - name: "DW 5000"
-      q: "DW 5000 single pedal"
-      tag: "Classic"
-      why: "A long-lasting, heavier feel that many teachers and players grew up on."
-    - name: "Pearl Eliminator Redline"
-      q: "Pearl Eliminator Redline pedal"
-      tag: "Tweaker"
-      why: "Swappable cams let you tune the feel exactly how you like it."
-    - name: "Tama Speed Cobra"
-      q: "Tama Speed Cobra pedal"
-      tag: "Speed"
-      why: "A lighter action for fast singles and double kick."
-
-- section: Drum sticks
-  id: sticks
-  intro: "Not sure? Start with a 5A. Try a 7A if your hands are small or you play quietly."
-  items:
-    - name: "Vic Firth American Classic 5A"
-      q: "Vic Firth American Classic 5A"
-      tag: "Most popular · bestseller"
-      why: "The all-rounder most drummers start with. Balanced and even from pair to pair."
-    - name: "Vic Firth Nova 5A"
-      q: "Vic Firth Nova 5A"
-      tag: "Budget"
-      why: "The same shape for less, matched for weight."
-    - name: "WOGOD 5A Maple (2 pairs)"
-      q: "WOGOD 5A maple drumsticks"
-      tag: "Cheapest"
-      why: "Amazon's best-selling drumsticks. A cheap two-pack to start on or keep as spares."
-      shops: [amazon]
-    - name: "Vater Manhattan 7A"
-      q: "Vater Manhattan 7A wood tip"
-      tag: "Lighter"
-      why: "A smaller, lighter stick that's easy to control for beginners."
-    - name: "Promark Classic 5B FireGrain"
-      q: "Promark Classic 5B FireGrain"
-      tag: "Heavy hitters"
-      why: "Heat-treated wood that lasts much longer before it breaks."
-    - name: "Promark Hickory Junior"
-      q: "Promark Junior drumsticks"
-      tag: "Kids"
-      why: "Shorter sticks made for smaller hands."
+      price: 12
 
 - section: Headphones
   id: headphones
+  icon: headphones
+  group: app
   intro: "Closed-back headphones keep the click and the kit clear while blocking pad noise."
   items:
     - name: "Audio-Technica ATH-M20x"
       q: "Audio-Technica ATH-M20x"
       tag: "Budget"
       why: "Light, cheap and isolate well enough for beginners."
+      price: 1
+      value: true
     - name: "Audio-Technica ATH-M50x"
       q: "Audio-Technica ATH-M50x"
       tag: "All-rounder"
       why: "Clear, detailed sound and good isolation. A reviewers' favourite."
+      price: 3
+      popular: 1
     - name: "Beyerdynamic DT 770 Pro 80 ohm"
       q: "Beyerdynamic DT 770 Pro 80 ohm"
       tag: "Comfort"
       why: "Soft velour pads for long sessions."
+      price: 4
     - name: "Roland VMH-D1"
       q: "Roland VMH-D1"
       tag: "Made for e-drums"
       why: "Tuned for sampled drum sounds, with two cable lengths."
+      price: 5
     - name: "Vic Firth Bluetooth Isolation Headphones"
       q: "Vic Firth Bluetooth Isolation Headphones"
       tag: "Wireless"
       why: "Strong isolation, with Bluetooth for music. Plug your kit in with the cable, since Bluetooth adds delay to your drums."
+      price: 2
 
-- section: Drum thrones
+- section: Single pedals
+  id: pedals
+  icon: pedal
+  group: app
+  intro: "Many e-kits don't include a kick pedal. Check the box contents before you buy. Any standard kick pedal works on an e-kit's kick pad."
+  items:
+    - name: "Tama HP30"
+      q: "Tama HP30 pedal"
+      tag: "Budget"
+      why: "Solid build and a responsive spring for the price."
+      price: 1
+      popular: 2
+      value: true
+    - name: "Tama Iron Cobra 900"
+      q: "Tama Iron Cobra 900 single pedal"
+      tag: "All-rounder · bestseller"
+      why: "Reviewers' top pick and a Reverb bestseller: fast, powerful and very adjustable."
+      price: 2
+      popular: 2
+    - name: "DW 5000"
+      q: "DW 5000 single pedal"
+      tag: "Classic"
+      why: "A long-lasting, heavier feel that many teachers and players grew up on."
+      price: 5
+    - name: "Pearl Eliminator Redline"
+      q: "Pearl Eliminator Redline pedal"
+      tag: "Tweaker"
+      why: "Swappable cams let you tune the feel exactly how you like it."
+      price: 4
+    - name: "Tama Speed Cobra"
+      q: "Tama Speed Cobra pedal"
+      tag: "Speed"
+      why: "A lighter action for fast singles and double kick."
+      price: 3
+      popular: 2
+
+- section: Double pedals
+  id: doubles
+  icon: double
+  group: app
+  intro: "For double kick. Your kit's kick pad must be wide enough for two beaters. Small starter kick pads (and pedal-only kicks) won't take one."
+  items:
+    - name: "Mapex P500TW"
+      q: "Mapex P500TW double pedal"
+      tag: "Budget"
+      why: "Reviewers' budget pick, with features usually found on pricier doubles."
+      price: 1
+      value: true
+    - name: "Pearl P932"
+      q: "Pearl P932 double pedal"
+      tag: "First double"
+      why: "Easy to set up and adjust, with room to grow."
+      price: 2
+    - name: "Tama Iron Cobra 900 Double"
+      q: "Tama Iron Cobra 900 Power Glide double pedal"
+      tag: "Power · bestseller"
+      why: "One of Reverb's best-selling doubles. Punchy, tough and very adjustable."
+      price: 4
+      popular: 2
+    - name: "Tama Speed Cobra 910 Double"
+      q: "Tama Speed Cobra HP910LWN double pedal"
+      tag: "Speed · bestseller"
+      why: "Reverb's best-selling double pedal. A light, fast action for metal and quick doubles."
+      price: 3
+      popular: 2
+    - name: "Roland RDH-102A"
+      q: "Roland RDH-102A"
+      tag: "Made for e-drums"
+      why: "Roland's double pedal for V-Drums, with a built-in Noise Eater base to cut floor thump."
+      price: 5
+    - name: "DW 9002"
+      q: "DW 9002 double pedal"
+      tag: "Pro"
+      why: "Reviewers' top double: smooth, responsive and adjustable in every way."
+      price: 6
+      popular: 1
+
+- section: Sticks
+  id: sticks
+  icon: sticks
+  group: app
+  intro: "Not sure? Start with a 5A. Try a 7A if your hands are small or you play quietly."
+  items:
+    - name: "Vic Firth American Classic 5A"
+      q: "Vic Firth American Classic 5A"
+      tag: "Most popular · bestseller"
+      why: "The all-rounder most drummers start with. Balanced and even from pair to pair."
+      price: 3
+      popular: 2
+    - name: "Vic Firth Nova 5A"
+      q: "Vic Firth Nova 5A"
+      tag: "Budget"
+      why: "The same shape for less, matched for weight."
+      price: 2
+      value: true
+    - name: "WOGOD 5A Maple (2 pairs)"
+      q: "WOGOD 5A maple drumsticks"
+      tag: "Cheapest"
+      why: "Amazon's best-selling drumsticks. A cheap two-pack to start on or keep as spares."
+      price: 1
+      popular: 2
+      shops: [amazon]
+    - name: "Vater Manhattan 7A"
+      q: "Vater Manhattan 7A wood tip"
+      tag: "Lighter"
+      why: "A smaller, lighter stick that's easy to control for beginners."
+      price: 5
+    - name: "Promark Classic 5B FireGrain"
+      q: "Promark Classic 5B FireGrain"
+      tag: "Heavy hitters"
+      why: "Heat-treated wood that lasts much longer before it breaks."
+      price: 6
+    - name: "Promark Hickory Junior"
+      q: "Promark Junior drumsticks"
+      tag: "Kids"
+      why: "Shorter sticks made for smaller hands."
+      price: 4
+
+- section: Thrones
   id: thrones
+  icon: throne
+  group: app
   intro: "A good throne at the right height helps your posture and your kick foot more than you'd expect."
   items:
     - name: "Gibraltar 9608E"
       q: "Gibraltar 9608E throne"
       tag: "Budget"
       why: "Sturdy, simple and padded."
+      price: 2
+      value: true
     - name: "Tama 1st Chair Ergo-Rider"
       q: "Tama 1st Chair Ergo-Rider"
       tag: "All-rounder"
       why: "A comfortable shaped seat on a stable base."
+      price: 3
+      popular: 1
     - name: "Ahead Spinal-G"
       q: "Ahead Spinal-G throne"
       tag: "Back support"
       why: "A split memory-foam seat that takes pressure off your spine."
+      price: 1
     - name: "Pearl Roadster with backrest"
       q: "Pearl Roadster D3500BR"
       tag: "Backrest"
       why: "An adjustable backrest for long sessions."
+      price: 4
+
+- section: Upgrades
+  id: upgrades
+  icon: plus
+  group: app
+  intro: "Make your e-kit quieter for the people around you, or give it room to grow."
+  items:
+    - name: "Roland Noise Eater NE-10"
+      q: "Roland NE-10 Noise Eater"
+      tag: "Quieter kick"
+      why: "A board under your kick pedal that cuts the thump through the floor. One reviewer's neighbour went from complaining to barely hearing it."
+      price: 2
+    - name: "Roland Noise Eater NE-1"
+      q: "Roland NE-1 Noise Eater"
+      tag: "Quieter rack"
+      why: "Rubber cups for the rack's legs. Pairs with the NE-10 for flats and upstairs rooms."
+      price: 1
+    - name: "Roland CY-12C crash pad"
+      q: "Roland CY-12C"
+      tag: "Add a cymbal"
+      why: "Adds a second crash to most Roland kits, or upgrades a small starter cymbal. Check your module has a spare input."
+      price: 3
+
+- section: Drum triggers
+  id: triggers
+  icon: trigger
+  group: app
+  intro: "Triggers clip onto an acoustic kit's drums and a trigger module turns each hit into MIDI, so Drum Coach can hear a real kit. You need both: triggers on the drums and a module with USB MIDI. Mesh heads (see Quiet acoustic practice) keep it quiet too."
+  items:
+    - name: "Roland TM-6 Pro"
+      q: "Roland TM-6 Pro trigger module"
+      tag: "Module · USB MIDI"
+      why: "Six inputs (up to 12 with Y-cables), Roland's trigger tracking and USB MIDI straight to your Mac."
+      price: 8
+      popular: 2
+    - name: "ddrum DDTI"
+      q: "ddrum DDTI trigger interface"
+      tag: "Module · USB MIDI"
+      why: "Ten inputs and USB MIDI with no drivers. It has no sounds of its own, which Drum Coach doesn't need."
+      price: 6
+      popular: 2
+      value: true
+    - name: "Roland TM-2"
+      q: "Roland TM-2 trigger module"
+      tag: "Module · 2 inputs"
+      why: "Reverb's best-selling trigger module, for one or two drums. It has MIDI out but no USB, so it also needs a USB MIDI interface."
+      price: 7
+      popular: 2
+    - name: "Roland RT-30H"
+      q: "Roland RT-30H"
+      tag: "Snare and tom trigger"
+      why: "Light and simple to fit. Reviewers' pick for first-time triggering."
+      price: 2
+      popular: 1
+    - name: "Roland RT-30K"
+      q: "Roland RT-30K"
+      tag: "Kick trigger"
+      why: "The kick drum version of the RT-30."
+      price: 3
+    - name: "Yamaha DT50"
+      q: "Yamaha DT50S trigger"
+      tag: "Snare, tom and kick"
+      why: "A sturdy die-cast trigger that's quick to set up. Comes in snare/tom (DT50S) and kick (DT50K) versions."
+      price: 4
+    - name: "ddrum Red Shot"
+      q: "ddrum Red Shot trigger"
+      tag: "Budget trigger"
+      why: "ddrum quality for very little money. Good for trying triggers out."
+      price: 1
+      value: true
+    - name: "ddrum Acoustic Pro"
+      q: "ddrum Acoustic Pro trigger"
+      tag: "Pro trigger"
+      why: "Fast and tough, built for gigging drummers."
+      price: 5
+
+- section: Quiet acoustic practice
+  id: quiet
+  icon: quiet
+  group: other
+  intro: "Low-volume cymbals and mesh heads turn an acoustic kit into one you can play at home. Add drum triggers (above) and Drum Coach can hear it too."
+  items:
+    - name: "Zildjian L80 Low Volume"
+      q: "Zildjian L80 low volume cymbal pack"
+      tag: "Cymbals · top pick"
+      why: "Reviewers' favourite low-volume set. Up to 80% quieter and still feels like a cymbal."
+      price: 4
+      popular: 1
+    - name: "Sabian Quiet Tone"
+      q: "Sabian Quiet Tone cymbal set"
+      tag: "Cymbals"
+      why: "A tough four-piece set that keeps a natural stick feel and response."
+      price: 5
+    - name: "Wuhan ORA Low Volume"
+      q: "Wuhan ORA low volume cymbal set"
+      tag: "Cymbals · budget"
+      why: "A full four-piece quiet set for well under half the price of the big names."
+      price: 2
+      value: true
+    - name: "Evans dB One"
+      q: "Evans dB One"
+      tag: "Heads and cymbals"
+      why: "Low-volume heads and matching cymbals designed together to quiet a whole acoustic kit."
+      price: 3
+    - name: "Remo Silentstroke heads"
+      q: "Remo Silentstroke drumhead"
+      tag: "Mesh heads"
+      why: "Mesh heads for an acoustic kit. Very quiet, with a bouncy feel close to e-drums."
+      price: -1
+      value: true
 
 - section: Practice pads
   id: pads
-  intro: "For rudiments and warm-ups away from the kit, or on the road. Drum Coach scores your kit, not a pad."
+  icon: pad
+  group: other
+  intro: "For rudiments and warm-ups away from the kit, or on the road. Drum Coach can't hear a practice pad."
   items:
     - name: "Evans RealFeel 12-inch"
       q: "Evans RealFeel 12 inch practice pad"
       tag: "Classic"
       why: "Simple, tough and two-sided. The pad generations of drummers learned on."
+      price: 1
+      popular: 1
+      value: true
     - name: "Remo SilentStroke Practice Pad"
       q: "Remo SilentStroke practice pad"
       tag: "Feels like e-drums"
       why: "A tunable mesh head that feels like your e-kit's pads."
+      price: 3
     - name: "RTOM Moongel Workout Pad"
       q: "RTOM Moongel Workout Pad"
       tag: "Quiet"
       why: "A gel surface with low bounce and much less stick noise, so your hands do the work."
+      price: 2
 
-- section: Quieter practice and upgrades
-  id: upgrades
-  intro: "Small buys that make a big difference at home."
+- section: Acoustic kits
+  id: acoustic
+  icon: acoustic
+  group: other
+  intro: "Drum Coach can't hear an acoustic kit, because it needs the MIDI signal from an electronic one. For when you want a real kit for the rehearsal room or gigs. Shell packs come without cymbals or stands."
   items:
-    - name: "USB-C to USB-B cable"
-      q: "USB-C to USB-B 2.0 cable"
-      tag: "Essential"
-      why: "Most kits have a square USB-B port and most Macs only have USB-C. One cable connects them, no adapter needed."
-    - name: "Roland Noise Eater NE-10"
-      q: "Roland NE-10 Noise Eater"
-      tag: "Quieter kick"
-      why: "A board under your kick pedal that cuts the thump through the floor. One reviewer's neighbour went from complaining to barely hearing it."
-    - name: "Roland Noise Eater NE-1"
-      q: "Roland NE-1 Noise Eater"
-      tag: "Quieter rack"
-      why: "Rubber cups for the rack's legs. Pairs with the NE-10 for flats and upstairs rooms."
-    - name: "Roland CY-12C crash pad"
-      q: "Roland CY-12C"
-      tag: "Add a cymbal"
-      why: "Adds a second crash to most Roland kits, or upgrades a small starter cymbal. Check your module has a spare input."
+    - name: "Pearl Roadshow"
+      q: "Pearl Roadshow 5-piece drum set"
+      tag: "Starter · complete"
+      why: "A complete starter kit with stands and cymbals in the box."
+      price: 4
+      value: true
+    - name: "Pearl Export EXX"
+      q: "Pearl Export EXX drum set"
+      tag: "Starter · bestseller"
+      why: "Often called the most popular beginner kit ever. Tough, with hardware included."
+      price: 5
+      popular: 2
+    - name: "Gretsch Catalina Club"
+      q: "Gretsch Catalina Club drum set"
+      tag: "Starter"
+      why: "Durable and versatile, and good enough to gig with."
+      price: 3
+    - name: "Ludwig Breakbeats by Questlove"
+      q: "Ludwig Breakbeats Questlove"
+      tag: "Compact"
+      why: "A small, portable kit that sounds bigger than it looks."
+      price: 1
+    - name: "Tama Club-JAM"
+      q: "Tama Club-JAM"
+      tag: "Compact · vintage"
+      why: "Bright, open tones and a retro look for jazz and small gigs."
+      price: 2
+    - name: "Yamaha Stage Custom Birch"
+      q: "Yamaha Stage Custom Birch shell pack"
+      tag: "Next step"
+      why: "Birch shells and pro build quality at a mid price. A kit to keep for years."
+      price: 6
+      value: true
+    - name: "Gretsch Renown Maple"
+      q: "Gretsch Renown Maple"
+      tag: "Serious"
+      why: "Maple shells with a warm, versatile sound for stage and studio."
+      price: 7
+    - name: "DW Performance Series"
+      q: "DW Performance Series shell pack"
+      tag: "Pro"
+      why: "American-made, high-end drums for players who want the real thing."
+      price: 8

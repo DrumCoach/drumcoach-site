@@ -15,19 +15,49 @@ summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that 
     {%- if has_paid %}
     <p class="disclose" role="note"><strong>Paid links:</strong> some links on this page are affiliate links, marked “paid link”. If you buy through one, {{ site.seller }} may earn a small commission at no extra cost to you. It helps keep {{ site.app_name }} free. We never get paid to include a product, and the picks would be the same without the links.{% if has_amazon %} As an Amazon Associate I earn from qualifying purchases.{% endif %}</p>
     {%- endif %}
-    <nav class="jump" aria-label="Gear sections">
-      {%- for sec in site.data.gear %}<a href="#{{ sec.id }}">{{ sec.section }}</a>{% endfor %}
-    </nav>
+    <fieldset class="sort">
+      <legend>Sort picks</legend>
+      <input type="radio" name="sort" id="s-ours" checked><label for="s-ours">Recommended</label>
+      <input type="radio" name="sort" id="s-pop"><label for="s-pop">Most popular</label>
+      <input type="radio" name="sort" id="s-value"><label for="s-value">Best value</label>
+      <input type="radio" name="sort" id="s-low"><label for="s-low">Lowest price</label>
+      <input type="radio" name="sort" id="s-high"><label for="s-high">Top end</label>
+    </fieldset>
   </header>
+  <nav class="jump" aria-label="Jump to a section">
+    <div class="jump-row">
+      {%- assign lastg = "" -%}
+      {%- for sec in site.data.gear %}{% if lastg != "" and sec.group != lastg %}<span class="jump-split" aria-hidden="true"></span>{% endif %}{% assign lastg = sec.group %}<a href="#{{ sec.id }}"{% if sec.group == "other" %} class="other"{% endif %}>{% include gear-icon.html name=sec.icon %}<span>{{ sec.section }}</span></a>{% endfor %}
+    </div>
+  </nav>
 
+  {%- assign lastg = "" -%}
   {%- for sec in site.data.gear %}
-  <section class="gear-sec" id="{{ sec.id }}">
+  {%- if sec.group != lastg %}
+  {%- if sec.group == "other" %}
+  <div class="split other" id="not-for-app">
+    <h2>Not for the app</h2>
+    <p>Drum Coach listens to an electronic kit over USB, so it can't hear anything below on its own: acoustic drums, practice pads or quiet acoustic setups. (Add drum triggers to an acoustic kit and it can.) These are here for when you play away from the app.</p>
+  </div>
+  {%- else %}
+  <div class="split app" id="for-app">
+    <h2>Works with Drum Coach</h2>
+    <p>Everything in this part works with the app: an electronic kit that sends MIDI over USB (or an acoustic kit with triggers), plus the gear around it.</p>
+  </div>
+  {%- endif %}
+  {%- assign lastg = sec.group %}
+  {%- endif %}
+  <section class="gear-sec{% if sec.highlight %} highlight{% endif %}" id="{{ sec.id }}">
     <h2>{{ sec.section }}</h2>
     {%- if sec.intro %}<p class="gear-intro">{{ sec.intro }}</p>{% endif %}
     <div class="gear-grid">
       {%- for item in sec.items %}
-      <div class="gear-card{% if item.badge %} ours{% endif %}">
-        <span class="chip">{{ item.tag }}</span>
+      {%- assign pr = item.price | default: 0 -%}{%- assign pop = item.popular | default: 0 -%}
+      <div class="gear-card{% if item.badge %} ours{% endif %}" style="--lo:{{ pr }};--hi:{{ pr | times: -1 }};--pop:{{ pop | times: -1 }};--val:{% if item.value %}-1{% else %}0{% endif %}">
+        <div class="gear-pic{% if item.image %} photo{% endif %}">
+          {%- if item.image %}{% assign img = item.image %}{% unless img contains "://" %}{% assign img = page.root | append: img %}{% endunless %}<img src="{{ img }}" alt="{{ item.image_alt | default: item.name }}" loading="lazy">{% else %}{% include gear-icon.html name=sec.icon %}{% endif -%}
+        </div>
+        <div class="chips"><span class="chip">{{ item.tag }}</span>{% if item.value %}<span class="chip val">Best value</span>{% endif %}</div>
         <h3>{{ item.name }}</h3>
         <p>{{ item.why }}</p>
         <div class="shops">

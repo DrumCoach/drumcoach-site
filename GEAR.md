@@ -32,6 +32,19 @@ Roland doesn't run a public affiliate program; buy-links for Roland kits go thro
    ```
    Paste the full affiliate link from the shop's own link tool (for Amazon, SiteStripe).
 
+## Product photos
+
+Every card has a picture spot. Until you add a photo it shows a drawn icon for its section (our own artwork, so it's safe to use). Add a photo with `image:` on an item in `_data/gear.yml`. Only use photos you're allowed to use:
+
+- **Your own photos.** Best and safest. A photo of your own TD-17 would suit its card well. Put the file in `assets/gear/` and write `image: "assets/gear/td17.jpg"`.
+- **Amazon images, once you're an Associate.** Amazon lets you show its product images only through its own tools (SiteStripe's Image link, or the Creators/PA API once you have enough sales), and the image must link to Amazon with your tag. Never save Amazon's photos and upload them yourself.
+- **Manufacturer press photos.** Roland, Alesis, Tama and others publish press images for reviews and dealers. Their terms vary, so email the brand's press or marketing contact and ask to use them on an affiliate gear guide before you use any.
+- **Never** copy photos from shops, review sites or Google Images. They belong to someone else, and sharing them can get your affiliate account closed or a takedown notice.
+
+## Sort buttons
+
+The page has sort buttons (Recommended, Most popular, Best value, Lowest price, Top end) that work without scripts. Each item in `_data/gear.yml` carries the data they use: `price` (its rough price rank in its section, 1 = cheapest), `popular` (2 = on bestseller lists, 1 = reviewers' top pick) and `value: true` (reviewers call it the best value or best budget pick, which also shows a "Best value" label). "Recommended" is simply the order of the file. When you add an item, give it a `price` rank and shift the others.
+
 ## Keeping the list honest
 
 The picks come from MusicRadar, Drumspy and Melodics buying guides updated between August and December 2026, checked against bestseller data (Amazon sales estimates from ASINsight, July 2026, and Reverb's 90-day best sellers). Items marked "bestseller" are the ones that show up high on those lists. Kits change every year, so check the list every few months. Never add a product because a shop pays more for it.
