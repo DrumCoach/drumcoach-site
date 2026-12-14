@@ -1,0 +1,77 @@
+# ------------------------------------------------------------------
+#  Everything you might want to change lives here.
+#  Change a value, save, and every page picks it up.
+#  Values still in [SQUARE BRACKETS] are placeholders to fill in.
+# ------------------------------------------------------------------
+
+# The app's name, used in every page title, heading and sentence.
+app_name: "Drum Coach"
+
+# The company that sells the app (your App Store seller name).
+seller: "Howling Castle"
+
+# Where players write to. Also set in the app as StoreLinks.supportEmail.
+support_email: "iosdrumcoach+support@gmail.com"
+
+# Where Howling Castle is based, for the privacy policy's contact line.
+country: "[COUNTRY]"
+
+# The day the privacy policy goes live, for example "1 February 2027".
+effective_date: "[EFFECTIVE DATE]"
+
+# The App Store link once the app is live. Leave as "" to show "Coming soon".
+app_store_url: ""
+
+# Oldest macOS the app runs on.
+macos_min: "macOS 15"
+
+# Year shown in the footer.
+year: "2026"
+
+# One sentence used by search engines and link previews.
+description: "Learn drums on your electronic drum kit with a coach that hears every hit. Free on the Mac App Store, with every feature included."
+
+# ------------------------------------------------------------------
+#  Gear guide shops (the /gear/ page). Gear items are in _data/gear.yml.
+#  Leave id as "" until you're accepted into that shop's program:
+#  the page then shows a plain link with no "paid link" label.
+#  Once accepted, paste your ID. If the shop's dashboard gives a
+#  different deep-link format, paste it into affiliate_url using
+#  {url} (the plain link, encoded), {q} (search words) and {id}.
+#  Set show: false to hide a shop's buttons completely.
+# ------------------------------------------------------------------
+gear_guide: true
+shops:
+  - key: sweetwater
+    name: "Sweetwater"
+    show: true
+    id: ""   # [SWEETWATER AFFILIATE ID]
+    search_url: "https://www.sweetwater.com/store/search?s={q}"
+    affiliate_url: "[PASTE FROM SWEETWATER DASHBOARD, using {url} and {id}]"
+  - key: amazon
+    name: "Amazon"
+    show: true
+    id: ""   # [AMAZON ASSOCIATES TAG], for example drumcoach-20
+    search_url: "https://www.amazon.com/s?k={q}"
+    affiliate_url: "https://www.amazon.com/s?k={q}&tag={id}"
+  - key: guitarcenter
+    name: "Guitar Center"
+    show: true
+    id: ""   # [IMPACT PARTNER ID]
+    search_url: "https://www.guitarcenter.com/search?Ntt={q}"
+    affiliate_url: "[PASTE IMPACT DEEP LINK, using {url} and {id}]"
+  - key: thomann
+    name: "Thomann"
+    show: false   # Turn on once you qualify (500 visits a day). Ships to the UK and Europe.
+    id: ""   # [THOMANN CLICKFIRE ID]
+    search_url: "https://www.thomann.de/intl/search_dir.html?sw={q}"
+    affiliate_url: "[PASTE FROM CLICKFIRE, using {url} and {id}]"
+
+# ------------------------------------------------------------------
+#  Site settings: no need to change these.
+# ------------------------------------------------------------------
+markdown: kramdown
+exclude:
+  - README.md
+  - GEAR.md
+  - preview

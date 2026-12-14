@@ -1,0 +1,61 @@
+---
+layout: default
+kind: gear
+root: "../"
+title: Gear guide
+summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that work well with Drum Coach, with an honest line on each."
+---
+{%- comment -%} Is any shop sending paid links yet? {%- endcomment -%}
+{%- assign has_paid = false -%}{%- assign has_amazon = false -%}
+{%- for shop in site.shops -%}{%- if shop.show and shop.id != "" -%}{%- assign has_paid = true -%}{%- if shop.key == "amazon" -%}{%- assign has_amazon = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+<article class="gear wrap">
+  <header class="doc-head gear-head">
+    <h1>Gear guide</h1>
+    <p>New to e-drums, or ready for an upgrade? These are popular picks from drum reviewers and teachers, at different budgets. Each has one honest line on why it's here.</p>
+    {%- if has_paid %}
+    <p class="disclose" role="note"><strong>Paid links:</strong> some links on this page are affiliate links, marked “paid link”. If you buy through one, {{ site.seller }} may earn a small commission at no extra cost to you. It helps keep {{ site.app_name }} free. We never get paid to include a product, and the picks would be the same without the links.{% if has_amazon %} As an Amazon Associate I earn from qualifying purchases.{% endif %}</p>
+    {%- endif %}
+    <nav class="jump" aria-label="Gear sections">
+      {%- for sec in site.data.gear %}<a href="#{{ sec.id }}">{{ sec.section }}</a>{% endfor %}
+    </nav>
+  </header>
+
+  {%- for sec in site.data.gear %}
+  <section class="gear-sec" id="{{ sec.id }}">
+    <h2>{{ sec.section }}</h2>
+    {%- if sec.intro %}<p class="gear-intro">{{ sec.intro }}</p>{% endif %}
+    <div class="gear-grid">
+      {%- for item in sec.items %}
+      <div class="gear-card{% if item.badge %} ours{% endif %}">
+        <span class="chip">{{ item.tag }}</span>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.why }}</p>
+        <div class="shops">
+          {%- assign q = item.q | url_encode -%}
+          {%- for shop in site.shops -%}
+            {%- unless shop.show -%}{%- continue -%}{%- endunless -%}
+            {%- if item.shops -%}{%- unless item.shops contains shop.key -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+            {%- assign direct = item.links[shop.key] -%}
+            {%- assign plain = shop.search_url | replace: "{q}", q -%}
+            {%- if direct -%}
+              {%- assign href = direct -%}
+            {%- elsif shop.id != "" -%}
+              {%- assign enc = plain | url_encode -%}
+              {%- assign href = shop.affiliate_url | replace: "{url}", enc | replace: "{q}", q | replace: "{id}", shop.id -%}
+            {%- else -%}
+              {%- assign href = plain -%}
+            {%- endif -%}
+            <a class="shop" href="{{ href }}" rel="{% if shop.id != "" %}sponsored {% endif %}noopener" target="_blank">{{ shop.name }}{% if shop.id != "" %}<span class="paid">paid link</span>{% endif %}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+
+  <aside class="short gear-foot">
+    <h2>Before you buy</h2>
+    <p>Prices and stock change daily, so check them at the shop. Any e-kit that sends MIDI over USB works with {{ site.app_name }}, so you don't need anything from this list. Not sure what suits you? Email us at {% include email.html %}</p>
+  </aside>
+</article>

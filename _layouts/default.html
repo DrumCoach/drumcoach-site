@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.app_name }}{% unless page.title %} for Mac{% endunless %}</title>
+<meta name="description" content="{% if page.summary %}{{ page.summary }}{% else %}{{ site.description }}{% endif %}">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} · {% endif %}{{ site.app_name }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0f2c">
+<link rel="icon" type="image/png" href="{{ page.root }}assets/favicon.png">
+<link rel="apple-touch-icon" href="{{ page.root }}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ page.root }}assets/style.css">
+</head>
+<body class="{{ page.kind }}">
+<header class="top">
+  <nav class="wrap">
+    <a class="brand" href="{{ page.root }}./"><img src="{{ page.root }}assets/icon.png" alt="" width="36" height="36"><span>{{ site.app_name }}</span></a>
+    <div class="links">
+      <a href="{{ page.root }}./#features" class="hide-sm">Features</a>
+      {% if site.gear_guide %}<a href="{{ page.root }}gear/"{% if page.kind == "gear" %} aria-current="page"{% endif %}>Gear</a>{% endif %}
+      <a href="{{ page.root }}support/"{% if page.kind == "support" %} aria-current="page"{% endif %}>Support</a>
+      <a href="{{ page.root }}privacy/"{% if page.kind == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+{{ content }}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand"><img src="{{ page.root }}assets/icon.png" alt="" width="28" height="28"><span>{{ site.app_name }}</span></div>
+    <p>Made by {{ site.seller }}. Questions? {% include email.html %}</p>
+    <p class="small"><a href="{{ page.root }}support/">Support</a> · <a href="{{ page.root }}privacy/">Privacy policy</a> ·{% if site.gear_guide %} <a href="{{ page.root }}gear/">Gear guide</a> ·{% endif %} © {{ site.year }} {{ site.seller }}</p>
+    <p class="small">Mac and Mac App Store are trademarks of Apple Inc. Drum kit brands named on this site belong to their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

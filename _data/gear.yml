@@ -1,0 +1,210 @@
+# The Gear guide list (/gear/). Edit freely; the page follows this file.
+#   name:   shown as the heading
+#   q:      words searched for at each shop (keep it the exact model name)
+#   tag:    small label, such as a budget band (no prices: they change daily)
+#   why:    one honest line
+#   shops:  optional, limit to these shop keys (from _config.yml)
+#   links:  optional, a direct product link per shop, used instead of a search
+#             links:
+#               amazon: "https://www.amazon.com/dp/XXXXXXXXXX"
+# Picks are from MusicRadar, Drumspy and Melodics buying guides (Aug to Dec 2026),
+# checked against bestseller lists (Amazon sales estimates via ASINsight, July 2026;
+# Reverb best sellers, last 90 days, Dec 2026).
+# Check them again every few months: kits change.
+
+- section: E-drum kits
+  id: kits
+  intro: "Drum Coach needs a kit that sends MIDI over USB. Before you buy, check the module has a USB port for a computer."
+  items:
+    - name: "Donner DED-80"
+      q: "Donner DED-80"
+      tag: "Starter · bestseller"
+      why: "Amazon's best-selling e-kit. Mesh pads and USB MIDI, with a throne, sticks and headphones in the box. The pads are small, so it's one to start on, not grow into."
+    - name: "Alesis Nitro Max"
+      q: "Alesis Nitro Max"
+      tag: "Starter · bestseller"
+      why: "One of the best-selling kits at Amazon and Reverb. All-mesh pads and good sounds for very little money."
+    - name: "Roland TD-02KV"
+      q: "Roland TD-02KV"
+      tag: "Starter"
+      why: "Roland's build quality and a sturdy rack at its lowest price, with a mesh snare."
+    - name: "Simmons Titan 50"
+      q: "Simmons Titan 50"
+      tag: "Starter · around $500"
+      why: "A strong-sounding mesh snare for a first kit on a budget."
+    - name: "Alesis Nitro Pro"
+      q: "Alesis Nitro Pro"
+      tag: "Starter+ · around $700"
+      why: "The Nitro Max with a steel rack, two-zone toms and a mesh kick pad that takes a double pedal."
+    - name: "Roland TD-07KV2"
+      q: "Roland TD-07KV2"
+      tag: "Next step · around $1,000"
+      why: "Upgraded mesh pads and a rack that arrives built. A kit you won't outgrow fast."
+    - name: "Roland TD-17KVX2"
+      q: "Roland TD-17KVX2"
+      tag: "Next step · the kit we test on"
+      why: "Bigger pads and a more expressive module. Drum Coach is built and tested on a TD-17."
+      badge: true
+    - name: "Simmons Titan 75"
+      q: "Simmons Titan 75"
+      tag: "Next step · under $1,000"
+      why: "Long, natural studio samples and a good snare for a first serious kit."
+    - name: "Roland VQD106"
+      q: "Roland VQD106"
+      tag: "Quiet"
+      why: "Built to make far less pad and pedal noise. Good for flats and late-night practice."
+    - name: "Alesis Strata Prime"
+      q: "Alesis Strata Prime"
+      tag: "Serious"
+      why: "Reviewers' pick for the best sounds for the money, close to kits costing twice as much."
+    - name: "Roland TD-516"
+      q: "Roland TD-516"
+      tag: "Serious"
+      why: "Sound from Roland's flagship modules in a kit that costs much less."
+    - name: "Yamaha DTX8K-X"
+      q: "Yamaha DTX8K-X"
+      tag: "Serious · silicone pads"
+      why: "Silicone pads instead of mesh, for players who want a different feel under the stick."
+
+- section: Kick pedals
+  id: pedals
+  intro: "Many e-kits don't include a kick pedal. Check the box contents before you buy."
+  items:
+    - name: "Tama HP30"
+      q: "Tama HP30 pedal"
+      tag: "Budget"
+      why: "Solid build and a responsive spring for the price."
+    - name: "Tama Iron Cobra 900"
+      q: "Tama Iron Cobra 900 single pedal"
+      tag: "All-rounder · bestseller"
+      why: "Reviewers' top pick and a Reverb bestseller: fast, powerful and very adjustable."
+    - name: "Tama Iron Cobra 900 Double"
+      q: "Tama Iron Cobra 900 Power Glide double pedal"
+      tag: "Double pedal"
+      why: "One of Reverb's best-selling double pedals. Needs a kick pad wide enough for two beaters."
+    - name: "DW 5000"
+      q: "DW 5000 single pedal"
+      tag: "Classic"
+      why: "A long-lasting, heavier feel that many teachers and players grew up on."
+    - name: "Pearl Eliminator Redline"
+      q: "Pearl Eliminator Redline pedal"
+      tag: "Tweaker"
+      why: "Swappable cams let you tune the feel exactly how you like it."
+    - name: "Tama Speed Cobra"
+      q: "Tama Speed Cobra pedal"
+      tag: "Speed"
+      why: "A lighter action for fast singles and double kick."
+
+- section: Drum sticks
+  id: sticks
+  intro: "Not sure? Start with a 5A. Try a 7A if your hands are small or you play quietly."
+  items:
+    - name: "Vic Firth American Classic 5A"
+      q: "Vic Firth American Classic 5A"
+      tag: "Most popular · bestseller"
+      why: "The all-rounder most drummers start with. Balanced and even from pair to pair."
+    - name: "Vic Firth Nova 5A"
+      q: "Vic Firth Nova 5A"
+      tag: "Budget"
+      why: "The same shape for less, matched for weight."
+    - name: "WOGOD 5A Maple (2 pairs)"
+      q: "WOGOD 5A maple drumsticks"
+      tag: "Cheapest"
+      why: "Amazon's best-selling drumsticks. A cheap two-pack to start on or keep as spares."
+      shops: [amazon]
+    - name: "Vater Manhattan 7A"
+      q: "Vater Manhattan 7A wood tip"
+      tag: "Lighter"
+      why: "A smaller, lighter stick that's easy to control for beginners."
+    - name: "Promark Classic 5B FireGrain"
+      q: "Promark Classic 5B FireGrain"
+      tag: "Heavy hitters"
+      why: "Heat-treated wood that lasts much longer before it breaks."
+    - name: "Promark Hickory Junior"
+      q: "Promark Junior drumsticks"
+      tag: "Kids"
+      why: "Shorter sticks made for smaller hands."
+
+- section: Headphones
+  id: headphones
+  intro: "Closed-back headphones keep the click and the kit clear while blocking pad noise."
+  items:
+    - name: "Audio-Technica ATH-M20x"
+      q: "Audio-Technica ATH-M20x"
+      tag: "Budget"
+      why: "Light, cheap and isolate well enough for beginners."
+    - name: "Audio-Technica ATH-M50x"
+      q: "Audio-Technica ATH-M50x"
+      tag: "All-rounder"
+      why: "Clear, detailed sound and good isolation. A reviewers' favourite."
+    - name: "Beyerdynamic DT 770 Pro 80 ohm"
+      q: "Beyerdynamic DT 770 Pro 80 ohm"
+      tag: "Comfort"
+      why: "Soft velour pads for long sessions."
+    - name: "Roland VMH-D1"
+      q: "Roland VMH-D1"
+      tag: "Made for e-drums"
+      why: "Tuned for sampled drum sounds, with two cable lengths."
+    - name: "Vic Firth Bluetooth Isolation Headphones"
+      q: "Vic Firth Bluetooth Isolation Headphones"
+      tag: "Wireless"
+      why: "Strong isolation, with Bluetooth for music. Plug your kit in with the cable, since Bluetooth adds delay to your drums."
+
+- section: Drum thrones
+  id: thrones
+  intro: "A good throne at the right height helps your posture and your kick foot more than you'd expect."
+  items:
+    - name: "Gibraltar 9608E"
+      q: "Gibraltar 9608E throne"
+      tag: "Budget"
+      why: "Sturdy, simple and padded."
+    - name: "Tama 1st Chair Ergo-Rider"
+      q: "Tama 1st Chair Ergo-Rider"
+      tag: "All-rounder"
+      why: "A comfortable shaped seat on a stable base."
+    - name: "Ahead Spinal-G"
+      q: "Ahead Spinal-G throne"
+      tag: "Back support"
+      why: "A split memory-foam seat that takes pressure off your spine."
+    - name: "Pearl Roadster with backrest"
+      q: "Pearl Roadster D3500BR"
+      tag: "Backrest"
+      why: "An adjustable backrest for long sessions."
+
+- section: Practice pads
+  id: pads
+  intro: "For rudiments and warm-ups away from the kit, or on the road. Drum Coach scores your kit, not a pad."
+  items:
+    - name: "Evans RealFeel 12-inch"
+      q: "Evans RealFeel 12 inch practice pad"
+      tag: "Classic"
+      why: "Simple, tough and two-sided. The pad generations of drummers learned on."
+    - name: "Remo SilentStroke Practice Pad"
+      q: "Remo SilentStroke practice pad"
+      tag: "Feels like e-drums"
+      why: "A tunable mesh head that feels like your e-kit's pads."
+    - name: "RTOM Moongel Workout Pad"
+      q: "RTOM Moongel Workout Pad"
+      tag: "Quiet"
+      why: "A gel surface with low bounce and much less stick noise, so your hands do the work."
+
+- section: Quieter practice and upgrades
+  id: upgrades
+  intro: "Small buys that make a big difference at home."
+  items:
+    - name: "USB-C to USB-B cable"
+      q: "USB-C to USB-B 2.0 cable"
+      tag: "Essential"
+      why: "Most kits have a square USB-B port and most Macs only have USB-C. One cable connects them, no adapter needed."
+    - name: "Roland Noise Eater NE-10"
+      q: "Roland NE-10 Noise Eater"
+      tag: "Quieter kick"
+      why: "A board under your kick pedal that cuts the thump through the floor. One reviewer's neighbour went from complaining to barely hearing it."
+    - name: "Roland Noise Eater NE-1"
+      q: "Roland NE-1 Noise Eater"
+      tag: "Quieter rack"
+      why: "Rubber cups for the rack's legs. Pairs with the NE-10 for flats and upstairs rooms."
+    - name: "Roland CY-12C crash pad"
+      q: "Roland CY-12C"
+      tag: "Add a cymbal"
+      why: "Adds a second crash to most Roland kits, or upgrades a small starter cymbal. Check your module has a spare input."
