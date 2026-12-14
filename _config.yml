@@ -8,12 +8,12 @@
 app_name: "Drum Coach"
 
 # The company that sells the app (your App Store seller name).
-seller: "Howling Castle"
+seller: "Drum Coach"
 
 # Where players write to. Also set in the app as StoreLinks.supportEmail.
 support_email: "iosdrumcoach+support@gmail.com"
 
-# Where Howling Castle is based, for the privacy policy's contact line.
+# Where you are based, for the privacy policy's contact line.
 country: "[COUNTRY]"
 
 # The day the privacy policy goes live, for example "1 February 2027".

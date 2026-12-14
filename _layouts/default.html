@@ -33,7 +33,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="brand"><img src="{{ page.root }}assets/icon.png" alt="" width="28" height="28"><span>{{ site.app_name }}</span></div>
-    <p>Made by {{ site.seller }}. Questions? {% include email.html %}</p>
+    <p>{% if site.seller != site.app_name %}Made by {{ site.seller }}. {% endif %}Questions? {% include email.html %}</p>
     <p class="small"><a href="{{ page.root }}support/">Support</a> · <a href="{{ page.root }}privacy/">Privacy policy</a> ·{% if site.gear_guide %} <a href="{{ page.root }}gear/">Gear guide</a> ·{% endif %} © {{ site.year }} {{ site.seller }}</p>
     <p class="small">Mac and Mac App Store are trademarks of Apple Inc. Drum kit brands named on this site belong to their owners.</p>
   </div>

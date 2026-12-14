@@ -9,7 +9,7 @@ summary: "What the app does with your information: no accounts, no ads, no analy
   <header class="doc-head">
     <h1>{{ site.app_name }} Privacy Policy</h1>
     <p class="meta">Effective {{ site.effective_date }}</p>
-    <p>{{ site.app_name }} is made by {{ site.seller }} ("we"). This policy explains what the {{ site.app_name }} app for Mac does with your information.</p>
+    <p>{% if site.seller != site.app_name %}{{ site.app_name }} is made by {{ site.seller }} ("we"). {% endif %}This policy explains what the {{ site.app_name }} app for Mac does with your information.</p>
   </header>
 
   <aside class="short">

@@ -24,7 +24,7 @@ Then use these addresses in App Store Connect and in the app's `StoreLinks`:
 
 ### Optional: your own domain
 
-If you buy a domain such as `howlingcastle.com`, go to **Settings**, **Pages**, **Custom domain**, type it in and follow GitHub's steps for the DNS records. Tick **Enforce HTTPS** once it's offered. Your addresses then become `https://howlingcastle.com/privacy/` and so on. The "page not found" page only links correctly on a custom domain or a `username.github.io` repository; on a project address like the one above the other pages are unaffected.
+If you buy a domain such as `drumcoachapp.com`, go to **Settings**, **Pages**, **Custom domain**, type it in and follow GitHub's steps for the DNS records. Tick **Enforce HTTPS** once it's offered. Your addresses then become `https://drumcoachapp.com/privacy/` and so on. The "page not found" page only links correctly on a custom domain or a `username.github.io` repository; on a project address like the one above the other pages are unaffected.
 
 ## Make a change later
 
