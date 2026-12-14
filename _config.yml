@@ -68,6 +68,17 @@ shops:
     affiliate_url: "[PASTE FROM CLICKFIRE, using {url} and {id}]"
 
 # ------------------------------------------------------------------
+#  Amazon photos and prices on the Gear guide (off until you have
+#  Creators API access: Amazon gives it after 10 sales in 30 days).
+#  Steps in GEAR.md. The data comes from _data/amazon.json, which a
+#  GitHub Action refreshes twice a day; nothing shows until it has run.
+#  Amazon doesn't offer star ratings to sites like this one.
+# ------------------------------------------------------------------
+amazon_api:
+  photos: true    # Amazon's product photo on cards that have an asin
+  prices: false   # Amazon's current price, with the time it was checked
+
+# ------------------------------------------------------------------
 #  Site settings: no need to change these.
 # ------------------------------------------------------------------
 markdown: kramdown

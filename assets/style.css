@@ -199,3 +199,21 @@ p{margin:0 0 1em}
 .jump a.other{color:var(--soft);box-shadow:none;border:1px dashed var(--line)}
 .jump a.other .gear-ico{color:var(--soft)}
 @media (min-width:760px){.split{scroll-margin-top:200px}}
+@media (min-width:760px){
+  .jump-row{gap:6px}
+  .jump a{min-height:34px;font-size:14px;padding:0 12px 0 8px;gap:6px}
+  .jump .gear-ico{width:18px;height:18px}
+}
+
+/* Gear guide badges */
+.chip.badge{color:#0a0f2c}
+.chip.badge.best{background:#ffcf5c}
+.chip.badge.pick{background:#c3b2ff}
+.chip.badge::before{content:"\2605\00a0"}
+.badge-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;color:var(--soft);margin:14px 0 0}
+.badge-key>span{display:inline-flex;align-items:center;gap:6px}
+
+/* Amazon price line (only when amazon_api.prices is on and data exists) */
+.az-price{margin:2px 0 10px;font-size:.92rem}
+.az-price a{font-weight:600}
+.az-price span{display:block;font-size:.78rem;opacity:.7}

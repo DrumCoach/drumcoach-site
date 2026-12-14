@@ -7,14 +7,17 @@ summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that 
 ---
 {%- comment -%} Is any shop sending paid links yet? {%- endcomment -%}
 {%- assign has_paid = false -%}{%- assign has_amazon = false -%}
+{%- assign az = site.data.amazon -%}{%- assign az_on = false -%}{%- if az.fetched and az.fetched != "" -%}{%- assign az_on = true -%}{%- endif -%}
+{%- assign az_prices = false -%}{%- if az_on and site.amazon_api.prices -%}{%- assign az_prices = true -%}{%- endif -%}
 {%- for shop in site.shops -%}{%- if shop.show and shop.id != "" -%}{%- assign has_paid = true -%}{%- if shop.key == "amazon" -%}{%- assign has_amazon = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 <article class="gear wrap">
   <header class="doc-head gear-head">
     <h1>Gear guide</h1>
     <p>New to e-drums, or ready for an upgrade? These are popular picks from drum reviewers and teachers, at different budgets. Each has one honest line on why it's here.</p>
     {%- if has_paid %}
-    <p class="disclose" role="note"><strong>Paid links:</strong> some links on this page are affiliate links, marked “paid link”. If you buy through one, {{ site.seller }} may earn a small commission at no extra cost to you. It helps keep {{ site.app_name }} free. We never get paid to include a product, and the picks would be the same without the links.{% if has_amazon %} As an Amazon Associate I earn from qualifying purchases.{% endif %}</p>
+    <p class="disclose" role="note"><strong>Paid links:</strong> some links on this page are affiliate links, marked “paid link”. If you buy through one, {{ site.seller }} may earn a small commission at no extra cost to you. It helps keep {{ site.app_name }} free. We never get paid to include a product, and the picks would be the same without the links.{% if has_amazon %} As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if az_prices %} Amazon prices and availability are accurate as of the date and time shown and may change. The price and availability on Amazon when you buy applies.{% endif %}</p>
     {%- endif %}
+    <p class="badge-key"><span><span class="chip badge best">Bestseller</span> high on Amazon or Reverb sales lists</span><span><span class="chip badge pick">Reviewers' pick</span> a top pick in drum buying guides</span><span><span class="chip val">Best value</span> reviewers' best value or budget pick</span></p>
     <fieldset class="sort">
       <legend>Sort picks</legend>
       <input type="radio" name="sort" id="s-ours" checked><label for="s-ours">Recommended</label>
@@ -54,12 +57,19 @@ summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that 
       {%- for item in sec.items %}
       {%- assign pr = item.price | default: 0 -%}{%- assign pop = item.popular | default: 0 -%}
       <div class="gear-card{% if item.badge %} ours{% endif %}" style="--lo:{{ pr }};--hi:{{ pr | times: -1 }};--pop:{{ pop | times: -1 }};--val:{% if item.value %}-1{% else %}0{% endif %}">
-        <div class="gear-pic{% if item.image %} photo{% endif %}">
-          {%- if item.image %}{% assign img = item.image %}{% unless img contains "://" %}{% assign img = page.root | append: img %}{% endunless %}<img src="{{ img }}" alt="{{ item.image_alt | default: item.name }}" loading="lazy">{% else %}{% include gear-icon.html name=sec.icon %}{% endif -%}
-        </div>
-        <div class="chips"><span class="chip">{{ item.tag }}</span>{% if item.value %}<span class="chip val">Best value</span>{% endif %}</div>
+        {%- assign a = nil -%}{%- if az_on and item.asin -%}{%- assign a = az.items[item.asin] -%}{%- endif -%}
+        {%- if item.image %}{% assign img = item.image %}{% unless img contains "://" %}{% assign img = page.root | append: img %}{% endunless %}
+        <div class="gear-pic photo"><img src="{{ img }}" alt="{{ item.image_alt | default: item.name }}" loading="lazy"></div>
+        {%- elsif a.image and site.amazon_api.photos %}
+        {%- comment -%} Amazon's rule: its photos must link to the product on Amazon. {%- endcomment %}
+        <a class="gear-pic photo" href="{{ a.url }}" rel="sponsored noopener" target="_blank"><img src="{{ a.image }}" alt="{{ item.image_alt | default: item.name }}"{% if a.w %} width="{{ a.w }}" height="{{ a.h }}"{% endif %} loading="lazy"></a>
+        {%- endif %}
+        <div class="chips"><span class="chip">{{ item.tag }}</span>{% if item.popular == 2 %}<span class="chip badge best" title="High on Amazon or Reverb bestseller lists">Bestseller</span>{% elsif item.popular == 1 %}<span class="chip badge pick" title="A top pick in drum reviewers' buying guides">Reviewers' pick</span>{% endif %}{% if item.value %}<span class="chip val" title="Called the best value or best budget pick by reviewers">Best value</span>{% endif %}</div>
         <h3>{{ item.name }}</h3>
         <p>{{ item.why }}</p>
+        {%- if az_prices and a.price %}
+        <p class="az-price"><a href="{{ a.url }}" rel="sponsored noopener" target="_blank">{{ a.price }} at Amazon</a>{% unless a.in_stock %} · check stock{% endunless %}<span>as of {{ az.fetched }}</span></p>
+        {%- endif %}
         <div class="shops">
           {%- assign q = item.q | url_encode -%}
           {%- for shop in site.shops -%}
@@ -69,6 +79,8 @@ summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that 
             {%- assign plain = shop.search_url | replace: "{q}", q -%}
             {%- if direct -%}
               {%- assign href = direct -%}
+            {%- elsif shop.key == "amazon" and a.url and a.url != "" -%}
+              {%- assign href = a.url -%}
             {%- elsif shop.id != "" -%}
               {%- assign enc = plain | url_encode -%}
               {%- assign href = shop.affiliate_url | replace: "{url}", enc | replace: "{q}", q | replace: "{id}", shop.id -%}
@@ -86,6 +98,6 @@ summary: "Popular e-drum kits, kick pedals, sticks, headphones and thrones that 
 
   <aside class="short gear-foot">
     <h2>Before you buy</h2>
-    <p>Prices and stock change daily, so check them at the shop. Any e-kit that sends MIDI over USB works with {{ site.app_name }}, so you don't need anything from this list. Not sure what suits you? Email us at {% include email.html %}</p>
+    <p>Prices and stock change daily, so check them at the shop before you buy. Any e-kit that sends MIDI over USB works with {{ site.app_name }}, so you don't need anything from this list. Not sure what suits you? Email us at {% include email.html %}</p>
   </aside>
 </article>

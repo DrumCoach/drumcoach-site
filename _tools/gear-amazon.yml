@@ -1,0 +1,68 @@
+# Lives in .github/workflows/ (see GEAR.md, step 1).
+# Builds the website with fresh Amazon photos, links and prices on the Gear guide.
+#
+# Switched OFF until you turn it on: every job is skipped unless the repository
+# variable AMAZON_API is set to "on". Steps are in GEAR.md ("Amazon photos and prices").
+#
+# When it is on, it also publishes the site, so set Settings > Pages > Source
+# to "GitHub Actions" at the same time.
+name: Website with Amazon data
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5,17 * * *"   # twice a day, so no Amazon data is ever over 24 hours old
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write   # only to keep the schedule from being paused (last step)
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.AMAZON_API == 'on'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch Amazon photos, links and prices
+        run: |
+          pip install --quiet pyyaml
+          python _tools/amazon_fetch.py
+        env:
+          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          AMAZON_TOKEN_URL: ${{ vars.AMAZON_TOKEN_URL }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      # GitHub pauses scheduled runs after 60 days with no repository activity.
+      # Re-enabling the workflow each run keeps the twice-daily refresh going.
+      - name: Keep the schedule running
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/gear-amazon.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
