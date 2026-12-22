@@ -34,7 +34,7 @@ Edit a file on github.com (click it, then the pencil icon) and commit. The site 
 
 - Fill in `support_email`, `country` and `effective_date` in `_config.yml`.
 - Add `app_store_url` once the app is live, so the button links to it.
-- The privacy policy matches what the app did on 14 Dec 2026. If the app starts sending anything new, update `privacy/index.html`.
+- The privacy policy matches what the app did on 22 Dec 2026. If the app starts sending anything new, update `privacy/index.html`.
 - This is not legal advice. If you sell in the EU or UK, a short check by a lawyer is cheap insurance.
 
 ## Preview on your Mac (optional)
