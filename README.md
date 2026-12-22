@@ -1,6 +1,6 @@
 # Drum Coach website
 
-A small website with four pages: the home page, the privacy policy (`/privacy/`), support (`/support/`) and the Gear guide (`/gear/`). How to set up the Gear guide's affiliate links is in `GEAR.md`. It is ready for GitHub Pages, which builds it for free. It uses no cookies, analytics, web fonts or scripts, so nothing loads from other companies. (The Gear guide links to shops, but nothing is sent until someone clicks.)
+A small website with five pages: the home page, the privacy policy (`/privacy/`), support (`/support/`, with Copyright and takedown), For artists (`/artists/`) and the Gear guide (`/gear/`). How to set up the Gear guide's affiliate links is in `GEAR.md`. It is ready for GitHub Pages, which builds it for free. It uses no cookies, analytics, web fonts or scripts, so nothing loads from other companies. (The Gear guide links to shops, but nothing is sent until someone clicks.)
 
 ## Change the name, email and other details
 
@@ -13,7 +13,7 @@ To rename the app, change `app_name` only. The page text, titles and footer all 
 GitHub Pages on a free account only publishes public repositories, so put the site in a new public repository of its own and keep the app's code private.
 
 1. On github.com, click **New repository**. Name it, for example, `drumcoach-site`. Choose **Public**. Click **Create repository**.
-2. On the new repository's page, click **uploading an existing file**. Drag in everything inside this `website` folder (the files and the `_data`, `_layouts`, `_includes`, `assets`, `gear`, `privacy` and `support` folders), not the `website` folder itself. Click **Commit changes**.
+2. On the new repository's page, click **uploading an existing file**. Drag in everything inside this `website` folder (the files and the `_data`, `_layouts`, `_includes`, `artists`, `assets`, `gear`, `privacy` and `support` folders), not the `website` folder itself. Click **Commit changes**.
 3. Go to **Settings**, then **Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**. Click **Save**.
 4. After a minute or two the page shows your site's address, for example `https://andrewcook0.github.io/drumcoach-site/`. Open it and check the three pages.
 

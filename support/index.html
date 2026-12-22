@@ -21,19 +21,55 @@ summary: "Help with setting up your drum kit, timing, sound, purchases and more.
   <div class="faq">
     <details open>
       <summary>My kit isn't detected</summary>
-      <p>Plug the kit in with a USB cable (not a charge-only cable) and turn it on before opening {{ site.app_name }}. Then pick it in Settings, Drum Kit.</p>
+      <p>Plug the kit in with a USB cable (not a charge-only cable) and turn it on before opening {{ site.app_name }}. Then pick it in Settings, Kit.</p>
     </details>
     <details>
       <summary>Some pads play the wrong drum</summary>
-      <p>Run guided setup in Settings, Drum Kit. It asks you to hit each pad once.</p>
+      <p>Run Guided setup in Settings, Kit. It asks you to hit each pad once.</p>
     </details>
     <details>
       <summary>My hits score as early or late</summary>
-      <p>Run the timing calibration in Settings. Kits and headphones add a small delay that the app measures and removes.</p>
+      <p>Run the timing calibration: Settings, Timing and sound, Calibrate. Kits and headphones add a small delay that the app measures and removes.</p>
     </details>
     <details>
       <summary>I can't hear the click</summary>
       <p>Check the audio output in the Metronome pop-up. To hear it in your kit's headphones, choose your kit as the output.</p>
+    </details>
+    <details>
+      <summary>How do I share a song?</summary>
+      <p>In Songs, open the ••• menu on a song you made or added and choose Share. Your recording is left out unless you include it, and you can only include one you made or have permission to share.</p>
+    </details>
+    <details>
+      <summary>How do I build a practice plan?</summary>
+      <p>On Home, open My Plans and choose New plan. Add the steps you want, set a tempo and goal for each, then press Start.</p>
+    </details>
+    <details>
+      <summary>I'm a teacher. How do I send a practice plan to my students?</summary>
+      <p>Open the ••• menu on the plan, choose Share, and send the file by email or message. Each student needs {{ site.app_name }} on a Mac, which is free.</p>
+    </details>
+    <details>
+      <summary>Can my teacher see how I did?</summary>
+      <p>Yes, if you send it. At the end of a song or practice plan, choose Share result. It makes a picture your teacher can open on any device, without the app.</p>
+    </details>
+    <details>
+      <summary>Someone sent me a .drumcoach file</summary>
+      <p>Open it on a Mac with {{ site.app_name }} installed. A song is added to your songs, and a practice plan to your practice plans. If it won't open, update {{ site.app_name }} from the App Store and try again.</p>
+    </details>
+    <details>
+      <summary>How do I find something again quickly?</summary>
+      <p>Click its star. Your favorites are one click away on Home.</p>
+    </details>
+    <details>
+      <summary>Can I get my song or practice plan into the app?</summary>
+      <p>Yes. Open its ••• menu and choose Submit to {{ site.app_name }}. A song needs your own recording. We review everything, and what we include is free for all players, with credit to you. More for musicians on <a href="../artists/">For artists</a>.</p>
+    </details>
+    <details>
+      <summary>How do I get my submission removed?</summary>
+      <p>Email {% include email.html %} and we'll take it out in the next update.</p>
+    </details>
+    <details>
+      <summary>A song in the app uses my work, or has the wrong credit</summary>
+      <p>Choose Report This Song in its ••• menu, or email us. We'll look into it and take the song out while we check, if needed. See <a href="#copyright">Copyright and takedown</a>.</p>
     </details>
     <details>
       <summary>Is anything locked?</summary>
@@ -43,11 +79,16 @@ summary: "Help with setting up your drum kit, timing, sound, purchases and more.
       <summary>A tip went wrong</summary>
       <p>Tips are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
     </details>
-    <details>
-      <summary>Does my progress sync between Macs?</summary>
-      <p>Not yet. Your progress is stored on each Mac.</p>
-    </details>
   </div>
+
+  <h2 id="copyright">Copyright and takedown</h2>
+  <p>Songs in {{ site.app_name }} should only be there with the artist's permission or an open license. If one uses your work without permission, or its credit is wrong, tell us:</p>
+  <ul>
+    <li>In the app: open the song's ••• menu in Songs and choose <em>Report This Song</em>.</li>
+    <li>By email: write to {% include email.html %} with the song's name, what you own (and where we can see or hear it), and how to contact you.</li>
+  </ul>
+  <p>We take reported songs out promptly while we check. A song that comes with the app is removed in an app update, so copies people already have keep it until they update.</p>
+  <p>Made some music of your own? See <a href="../artists/">For artists</a>.</p>
 
   <h2>Privacy</h2>
   <p>See our <a href="../privacy/">privacy policy</a>.</p>
