@@ -56,7 +56,7 @@ summary: "What the app does with your information: no accounts, no ads and no tr
   <p>We delete feedback, crash reports and song reports when they are no longer useful. We delete submissions we don't use, with the name and email, once we have reviewed them and replied. For ones we include, we keep your details and your permission for as long as the song or plan is in the app.</p>
 
   <h2>Purchases</h2>
-  <p>Optional tips are paid through the Mac App Store. Apple handles payment. We never see your payment details or Apple Account.</p>
+  <p>{% if site.tips %}Optional tips are paid through the Mac App Store. Apple handles payment. We never see your payment details or Apple Account.{% else %}{{ site.app_name }} is free and has nothing to buy.{% endif %}</p>
 
   <h2>Apple's own data</h2>
   <p>Apple may share App Store sales figures and crash statistics with us, according to the choices you make in your Mac's privacy settings. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>

@@ -17,11 +17,15 @@ support_email: "iosdrumcoach+support@gmail.com"
 country: "United States"
 
 # The day the privacy policy goes live, for example "1 February 2027".
-effective_date: "December 22, 2026"
+effective_date: "December 25, 2026"
 
 # The App Store link once the app is live. Leave as "" to show "Coming soon".
 # Ready for launch day: https://apps.apple.com/app/id6847255722
 app_store_url: ""
+
+# The tip jar. 1.0 has none. Set to true on the day an update with the tip jar
+# (Monetization.tipsEnabled in the app) goes live, and change effective_date too.
+tips: false
 
 # Oldest macOS the app runs on.
 macos_min: "macOS 15"

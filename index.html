@@ -186,7 +186,7 @@ root: ""
 <section class="band pricing">
   <div class="wrap">
     <h2>Every feature is free</h2>
-    <div class="cols">
+    <div class="cols{% unless site.tips %} one{% endunless %}">
       <article class="card plan">
         <h3>Free, with nothing locked</h3>
         <p class="price">No ads, no account, no tracking</p>
@@ -199,12 +199,12 @@ root: ""
           <li>As many drummer profiles as you need</li>
         </ul>
       </article>
-      <article class="card plan pro">
+      {% if site.tips %}<article class="card plan pro">
         <h3>Support {{ site.app_name }}</h3>
         <p class="price">An optional tip, if it helps your playing</p>
         <p>If {{ site.app_name }} helps your playing, you can leave an optional tip in Settings, Support {{ site.app_name }}. Tips are one-time in-app purchases through the Mac App Store, and they unlock nothing.</p>
         <p class="fine">Choose a small, medium, large or huge tip, or pick your own amount.</p>
-      </article>
+      </article>{% endif %}
     </div>
   </div>
 </section>

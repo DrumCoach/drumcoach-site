@@ -3,7 +3,7 @@ layout: default
 kind: support
 root: "../"
 title: Support
-summary: "Help with setting up your drum kit, timing, sound, purchases and more."
+summary: "Help with setting up your drum kit, timing, sound and more."
 ---
 <article class="doc wrap">
   <header class="doc-head">
@@ -73,12 +73,12 @@ summary: "Help with setting up your drum kit, timing, sound, purchases and more.
     </details>
     <details>
       <summary>Is anything locked?</summary>
-      <p>No. Every feature is free. Tips in Settings, Support {{ site.app_name }}, are optional and unlock nothing.</p>
+      <p>No. Every feature is free{% if site.tips %}. Tips in Settings, Support {{ site.app_name }}, are optional and unlock nothing{% else %}, and there is nothing to buy{% endif %}.</p>
     </details>
-    <details>
+    {% if site.tips %}<details>
       <summary>A tip went wrong</summary>
       <p>Tips are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-    </details>
+    </details>{% endif %}
   </div>
 
   <h2 id="copyright">Copyright and takedown</h2>
