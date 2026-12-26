@@ -26,6 +26,12 @@ Then use these addresses in App Store Connect and in the app's `StoreLinks`:
 
 If you buy a domain such as `drumcoachapp.com`, go to **Settings**, **Pages**, **Custom domain**, type it in and follow GitHub's steps for the DNS records. Tick **Enforce HTTPS** once it's offered. Your addresses then become `https://drumcoachapp.com/privacy/` and so on. The "page not found" page only links correctly on a custom domain or a `username.github.io` repository; on a project address like the one above the other pages are unaffected.
 
+## The list of removed songs
+
+`removed-songs.json` is read by every open copy of the app: a song on it disappears from the app within about half an hour, without an update. Never move, rename or delete the file. It holds codes, not names, and no page links to it, but anyone with the address can open it.
+
+Change it only with `Tools/removed-songs.py` in the app's repository; the steps are in the app's `Feedback/README.md`. This repository is public, so don't name the song, the artist or the reason in the commit message.
+
 ## Make a change later
 
 Edit a file on github.com (click it, then the pencil icon) and commit. The site rebuilds by itself within a minute or two.
